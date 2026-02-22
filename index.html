@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Biotech AI Assistant</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f4f6f8;
+  margin: 0;
+}
+
+.header {
+  background: #2c7be5;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+.chat-container {
+  max-width: 800px;
+  margin: 20px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  height: 400px;
+  overflow-y: auto;
+}
+
+.message {
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+}
+
+.user {
+  background: #d1e7dd;
+  text-align: right;
+}
+
+.bot {
+  background: #e2e3e5;
+}
+
+.input-area {
+  max-width: 800px;
+  margin: 10px auto;
+  display: flex;
+}
+
+input {
+  flex: 1;
+  padding: 10px;
+}
+
+button {
+  padding: 10px;
+  background: #2c7be5;
+  color: white;
+  border: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h2>🧬 Biotechnology Learning Assistant</h2>
+</div>
+
+<div id="chat" class="chat-container"></div>
+
+<div class="input-area">
+<input id="msg" placeholder="Ask biotechnology question">
+<button onclick="send()">Ask</button>
+<button onclick="generateQuiz()">Quiz</button>
+</div>
+
+<script>
+async function send() {
+  const input = document.getElementById("msg");
+  const chat = document.getElementById("chat");
+
+  const userText = input.value;
+
+  chat.innerHTML += `<div class="message user">${userText}</div>`;
+
+  const res = await fetch("/chat", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({prompt: userText})
+  });
+
+  const data = await res.json();
+
+  chat.innerHTML += `<div class="message bot">${data.answer}</div>`;
+
+  chat.scrollTop = chat.scrollHeight;
+  input.value = "";
+}
+</script>
+
+</body>
+</html>
